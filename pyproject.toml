@@ -47,15 +47,6 @@ comfyui_version_type = "release"
 comfyui_commit_sha = "f49bdb655707b97952dcef40e12e5af1f08d2007"
 python_version = "3.12"
 
-[tool.comfygit.nodes.comfygit-manager]
-name = "comfygit-manager"
-registry_id = "comfygit-manager"
-repository = "https://github.com/comfygit-ai/comfygit-manager"
-version = "0.2.0"
-download_url = "https://cdn.comfy.org/akatz/comfygit-manager/0.2.0/node.zip"
-source = "registry"
-criticality = "required"
-
 [tool.comfygit.nodes.seedvr2_videoupscaler]
 name = "ComfyUI-SeedVR2_VideoUpscaler"
 registry_id = "seedvr2_videoupscaler"
@@ -64,6 +55,15 @@ version = "2.5.24"
 download_url = "https://cdn.comfy.org/ainvfx/seedvr2_videoupscaler/2.5.24/node.zip"
 source = "registry"
 criticality = "required"
+
+[tool.comfygit.nodes.comfygit-manager]
+name = "comfygit-manager"
+repository = "https://github.com/comfygit-ai/comfygit-manager.git"
+version = "dev"
+source = "development"
+criticality = "required"
+branch = "feature/lifecycle-status"
+pinned_commit = "8d9756f63929def42e91fc64a2f3c74411597749"
 
 [tool.comfygit.workflows.SeedVR2_HD_video_upscale]
 path = "workflows/SeedVR2_HD_video_upscale.json"
@@ -79,6 +79,77 @@ hash = "b652cd6575e0d63d"
 relative_path = "SEEDVR2/seedvr2_ema_7b_fp16.safetensors"
 declared_by = "manual"
 
+[tool.comfygit.workflows.SeedVR2_HD_video_upscale.execution_contract]
+version = 1
+default_contract = "default"
+api_prompt_file = "workflow_api/SeedVR2_HD_video_upscale.api.json"
+api_prompt_source = "comfyui_frontend"
+api_prompt_generated_by = "comfygit-manager"
+api_prompt_generated_at = "2026-06-08T00:51:13.760193Z"
+
+[tool.comfygit.workflows.SeedVR2_HD_video_upscale.execution_contract.contracts.default]
+display_name = "SeedVR 2.5 Upscaling"
+
+[[tool.comfygit.workflows.SeedVR2_HD_video_upscale.execution_contract.contracts.default.inputs]]
+name = "video"
+type = "video"
+node_id = "21"
+required = true
+display_name = "Video"
+field_key = "video"
+api_node_id = "21"
+api_field_key = "video"
+default = ""
+
+[[tool.comfygit.workflows.SeedVR2_HD_video_upscale.execution_contract.contracts.default.inputs]]
+name = "resolution"
+type = "integer"
+node_id = "10"
+required = true
+display_name = "resolution"
+widget_idx = 2
+field_key = "resolution"
+api_node_id = "10"
+api_field_key = "resolution"
+default = 1080
+min = 16
+max = 16384
+
+[[tool.comfygit.workflows.SeedVR2_HD_video_upscale.execution_contract.contracts.default.inputs]]
+name = "batch_size"
+type = "integer"
+node_id = "10"
+required = true
+display_name = "batch_size"
+widget_idx = 4
+field_key = "batch_size"
+api_node_id = "10"
+api_field_key = "batch_size"
+default = 121
+min = 1
+max = 16384
+
+[[tool.comfygit.workflows.SeedVR2_HD_video_upscale.execution_contract.contracts.default.inputs]]
+name = "temporal_overlap"
+type = "integer"
+node_id = "10"
+required = true
+display_name = "temporal_overlap"
+widget_idx = 7
+field_key = "temporal_overlap"
+api_node_id = "10"
+api_field_key = "temporal_overlap"
+default = 3
+min = 0
+max = 16
+
+[[tool.comfygit.workflows.SeedVR2_HD_video_upscale.execution_contract.contracts.default.outputs]]
+name = "save_video"
+type = "video"
+node_id = "23"
+display_name = "Save Video"
+selector = "primary"
+
 [tool.comfygit.models]
 b652cd6575e0d63d = {filename = "seedvr2_ema_7b_fp16.safetensors", size = 16479334424, relative_path = "SEEDVR2/seedvr2_ema_7b_fp16.safetensors", category = "SEEDVR2", sources = ["https://huggingface.co/numz/SeedVR2_comfyUI/resolve/main/seedvr2_ema_7b_fp16.safetensors"]}
 
@@ -87,7 +158,7 @@ override-dependencies = ["uv>=0.11.8"]
 exclude-dependencies = ["opencv-contrib-python", "opencv-python", "opencv-python-headless"]
 
 [dependency-groups]
-comfygit-manager-b2d41ad7 = [
+comfygit-manager-b8a6c4eb = [
     "comfygit-core==0.5.0",
     "comfygit-studio==0.5.0",
     "tomli>=2.0.0 ; python_full_version < '3.11'",
