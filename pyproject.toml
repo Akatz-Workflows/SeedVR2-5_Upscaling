@@ -79,6 +79,16 @@ hash = "b652cd6575e0d63d"
 relative_path = "SEEDVR2/seedvr2_ema_7b_fp16.safetensors"
 declared_by = "manual"
 
+[[tool.comfygit.workflows.SeedVR2_HD_video_upscale.models]]
+filename = "ema_vae_fp16.safetensors"
+category = "SEEDVR2"
+criticality = "required"
+status = "resolved"
+nodes = []
+hash = "1612ae2797c10a35"
+relative_path = "SEEDVR2/ema_vae_fp16.safetensors"
+declared_by = "manual"
+
 [tool.comfygit.workflows.SeedVR2_HD_video_upscale.execution_contract]
 version = 1
 default_contract = "default"
@@ -98,7 +108,7 @@ required = true
 display_name = "Video"
 field_key = "video"
 api_node_id = "21"
-api_field_key = "video"
+api_field_key = "file"
 default = ""
 
 [[tool.comfygit.workflows.SeedVR2_HD_video_upscale.execution_contract.contracts.default.inputs]]
@@ -152,6 +162,7 @@ selector = "primary"
 
 [tool.comfygit.models]
 b652cd6575e0d63d = {filename = "seedvr2_ema_7b_fp16.safetensors", size = 16479334424, relative_path = "SEEDVR2/seedvr2_ema_7b_fp16.safetensors", category = "SEEDVR2", sources = ["https://huggingface.co/numz/SeedVR2_comfyUI/resolve/main/seedvr2_ema_7b_fp16.safetensors"]}
+1612ae2797c10a35 = {filename = "ema_vae_fp16.safetensors", size = 501324814, relative_path = "SEEDVR2/ema_vae_fp16.safetensors", category = "SEEDVR2"}
 
 [tool.uv]
 override-dependencies = ["uv>=0.11.8"]
