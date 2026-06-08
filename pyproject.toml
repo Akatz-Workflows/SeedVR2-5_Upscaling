@@ -1,0 +1,70 @@
+[project]
+name = "comfygit-env-upscaling-seed-vr25"
+version = "0.1.0"
+requires-python = "==3.12.*"
+dependencies = [
+    "aiohttp>=3.11.8",
+    "alembic",
+    "av>=16.0.0",
+    "blake3",
+    "comfy-aimdo==0.4.8",
+    "comfy-kitchen==0.2.10",
+    "comfyui-embedded-docs==0.5.2",
+    "comfyui-frontend-package==1.44.19",
+    "comfyui-workflow-templates==0.9.94",
+    "einops",
+    "filelock",
+    "glfw",
+    "kornia>=0.7.1",
+    "numpy>=1.25.0",
+    "pillow",
+    "psutil",
+    "pydantic~=2.0",
+    "pydantic-settings~=2.0",
+    "pyopengl",
+    "pyyaml",
+    "requests",
+    "safetensors>=0.4.2",
+    "scipy",
+    "sentencepiece",
+    "simpleeval>=1.0.0",
+    "spandrel",
+    "sqlalchemy>=2.0.0",
+    "tokenizers>=0.13.3",
+    "torch",
+    "torchaudio",
+    "torchsde",
+    "torchvision",
+    "tqdm",
+    "transformers>=4.50.3",
+    "yarl>=1.18.0",
+]
+
+[tool.comfygit]
+schema_version = 2
+comfyui_version = "v0.24.0"
+comfyui_version_type = "release"
+comfyui_commit_sha = "f49bdb655707b97952dcef40e12e5af1f08d2007"
+python_version = "3.12"
+
+[tool.comfygit.nodes.comfygit-manager]
+name = "comfygit-manager"
+registry_id = "comfygit-manager"
+repository = "https://github.com/comfygit-ai/comfygit-manager"
+version = "0.2.0"
+download_url = "https://cdn.comfy.org/akatz/comfygit-manager/0.2.0/node.zip"
+source = "registry"
+criticality = "required"
+[tool.uv]
+override-dependencies = ["uv>=0.11.8"]
+exclude-dependencies = ["opencv-contrib-python", "opencv-python", "opencv-python-headless"]
+
+[dependency-groups]
+comfygit-manager-b2d41ad7 = [
+    "comfygit-core==0.5.0",
+    "comfygit-studio==0.5.0",
+    "tomli>=2.0.0 ; python_full_version < '3.11'",
+    "watchdog>=6.0.0",
+    "xxhash>=3.5.0",
+]
+comfygit-system = ["uv>=0.11.8"]
