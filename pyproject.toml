@@ -55,6 +55,33 @@ version = "0.2.0"
 download_url = "https://cdn.comfy.org/akatz/comfygit-manager/0.2.0/node.zip"
 source = "registry"
 criticality = "required"
+
+[tool.comfygit.nodes.seedvr2_videoupscaler]
+name = "ComfyUI-SeedVR2_VideoUpscaler"
+registry_id = "seedvr2_videoupscaler"
+repository = "https://github.com/numz/ComfyUI-SeedVR2_VideoUpscaler"
+version = "2.5.24"
+download_url = "https://cdn.comfy.org/ainvfx/seedvr2_videoupscaler/2.5.24/node.zip"
+source = "registry"
+criticality = "required"
+
+[tool.comfygit.workflows.SeedVR2_HD_video_upscale]
+path = "workflows/SeedVR2_HD_video_upscale.json"
+nodes = ["seedvr2_videoupscaler"]
+
+[[tool.comfygit.workflows.SeedVR2_HD_video_upscale.models]]
+filename = "seedvr2_ema_7b_fp16.safetensors"
+category = "SEEDVR2"
+criticality = "required"
+status = "resolved"
+nodes = []
+hash = "b652cd6575e0d63d"
+relative_path = "SEEDVR2/seedvr2_ema_7b_fp16.safetensors"
+declared_by = "manual"
+
+[tool.comfygit.models]
+b652cd6575e0d63d = {filename = "seedvr2_ema_7b_fp16.safetensors", size = 16479334424, relative_path = "SEEDVR2/seedvr2_ema_7b_fp16.safetensors", category = "SEEDVR2", sources = ["https://huggingface.co/numz/SeedVR2_comfyUI/resolve/main/seedvr2_ema_7b_fp16.safetensors"]}
+
 [tool.uv]
 override-dependencies = ["uv>=0.11.8"]
 exclude-dependencies = ["opencv-contrib-python", "opencv-python", "opencv-python-headless"]
@@ -68,3 +95,19 @@ comfygit-manager-b2d41ad7 = [
     "xxhash>=3.5.0",
 ]
 comfygit-system = ["uv>=0.11.8"]
+comfyui-seedvr2-videoupscaler-7f570dd5 = [
+    "diffusers>=0.33.1",
+    "einops",
+    "gguf",
+    "matplotlib",
+    "numpy",
+    "omegaconf>=2.3.0",
+    "opencv-contrib-python-headless",
+    "peft>=0.17.0",
+    "psutil",
+    "rotary-embedding-torch>=0.5.3",
+    "safetensors",
+    "torch",
+    "torchvision",
+    "tqdm",
+]
