@@ -162,7 +162,7 @@ selector = "primary"
 
 [tool.comfygit.models]
 b652cd6575e0d63d = {filename = "seedvr2_ema_7b_fp16.safetensors", size = 16479334424, relative_path = "SEEDVR2/seedvr2_ema_7b_fp16.safetensors", category = "SEEDVR2", sources = ["https://huggingface.co/numz/SeedVR2_comfyUI/resolve/main/seedvr2_ema_7b_fp16.safetensors"]}
-1612ae2797c10a35 = {filename = "ema_vae_fp16.safetensors", size = 501324814, relative_path = "SEEDVR2/ema_vae_fp16.safetensors", category = "SEEDVR2"}
+1612ae2797c10a35 = {filename = "ema_vae_fp16.safetensors", size = 501324814, relative_path = "SEEDVR2/ema_vae_fp16.safetensors", category = "SEEDVR2", sources = ["https://huggingface.co/numz/SeedVR2_comfyUI/resolve/main/ema_vae_fp16.safetensors"]}
 
 [tool.uv]
 override-dependencies = ["uv>=0.11.8"]
